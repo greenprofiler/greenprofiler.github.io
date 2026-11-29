@@ -45,7 +45,40 @@ if ($userPath -split ';' -notcontains $installDir) {
     Write-Host "-> Added $installDir to User PATH." -ForegroundColor Yellow
 }
 
+# Configure PowerShell profile alias so 'gp' works without collision with Get-ItemProperty
+$docFolders = @(
+    [Environment]::GetFolderPath("MyDocuments"),
+    [System.IO.Path]::Combine($HOME, "Documents")
+) | Select-Object -Unique
+
+$aliasSnippet = @"
+
+# Green Profiler CLI Alias
+if (Get-Command greenprofiler -ErrorAction SilentlyContinue) {
+    Remove-Item Alias:gp -Force -ErrorAction SilentlyContinue
+    function gp { & greenprofiler @args }
+}
+"@
+
+foreach ($docs in $docFolders) {
+    $pPaths = @(
+        [System.IO.Path]::Combine($docs, "WindowsPowerShell", "Microsoft.PowerShell_profile.ps1"),
+        [System.IO.Path]::Combine($docs, "PowerShell", "Microsoft.PowerShell_profile.ps1")
+    )
+    foreach ($p in $pPaths) {
+        try {
+            $dir = [System.IO.Path]::GetDirectoryName($p)
+            if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+            if (-not (Test-Path $p)) {
+                Set-Content -Path $p -Value $aliasSnippet.TrimStart()
+            } elseif ((Get-Content -Path $p -Raw) -notmatch "function gp") {
+                Add-Content -Path $p -Value $aliasSnippet
+            }
+        } catch {}
+    }
+}
+
 Write-Host ""
 Write-Host "Green Profiler v1.9.1 successfully installed to: $installDir" -ForegroundColor Green
-Write-Host "Commands available: 'greenprofiler' or 'gp.exe' (CMD/Bash alias: 'gp')" -ForegroundColor Cyan
+Write-Host "Commands available: 'greenprofiler' or 'gp'" -ForegroundColor Cyan
 Write-Host "Website: https://greenprofiler.github.io" -ForegroundColor Gray
