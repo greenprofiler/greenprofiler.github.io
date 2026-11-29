@@ -60,25 +60,53 @@ fi
 rm -f "$TEMP_ZIP"
 rm -rf "$TEMP_DIR"
 
-# Check shell profile for PATH
+# Configure shell profile: PATH + alias gp=greenprofiler
 SHELL_NAME=$(basename "${SHELL:-bash}")
-PROFILE_FILE=""
+
+# Collect candidate profiles (in priority order)
+PROFILES=""
 if [ "$SHELL_NAME" = "zsh" ]; then
-  PROFILE_FILE="$HOME/.zshrc"
-elif [ "$SHELL_NAME" = "bash" ]; then
-  if [ -f "$HOME/.bashrc" ]; then
-    PROFILE_FILE="$HOME/.bashrc"
-  elif [ -f "$HOME/.bash_profile" ]; then
-    PROFILE_FILE="$HOME/.bash_profile"
+  PROFILES="$HOME/.zshrc"
+elif [ "$SHELL_NAME" = "fish" ]; then
+  FISH_CONF_DIR="${HOME}/.config/fish/conf.d"
+  mkdir -p "$FISH_CONF_DIR"
+  FISH_CONF="${FISH_CONF_DIR}/greenprofiler.fish"
+  if ! grep -q "greenprofiler" "$FISH_CONF" 2>/dev/null; then
+    printf 'set -x PATH "%s" $PATH\nalias gp greenprofiler\n' "$INSTALL_DIR" > "$FISH_CONF"
+    echo "-> Configured fish shell: $FISH_CONF"
   fi
+  PROFILES=""
+else
+  # bash / sh / unknown — try both
+  PROFILES="$HOME/.bashrc $HOME/.bash_profile"
 fi
 
-if [ -n "$PROFILE_FILE" ] && ! grep -q ".greenprofiler/bin" "$PROFILE_FILE" 2>/dev/null; then
-  echo 'export PATH="$HOME/.greenprofiler/bin:$PATH"' >> "$PROFILE_FILE"
-  echo "-> Added ${INSTALL_DIR} to ${PROFILE_FILE}."
-fi
+ALIAS_LINE='alias gp="greenprofiler"'
+PATH_LINE="export PATH=\"\$HOME/.greenprofiler/bin:\$PATH\""
+
+for PROFILE_FILE in $PROFILES; do
+  if [ -f "$PROFILE_FILE" ] || [ "$PROFILE_FILE" = "$HOME/.bashrc" ]; then
+    touch "$PROFILE_FILE"
+    # Add PATH if missing
+    if ! grep -q ".greenprofiler/bin" "$PROFILE_FILE" 2>/dev/null; then
+      echo "" >> "$PROFILE_FILE"
+      echo "# Green Profiler CLI" >> "$PROFILE_FILE"
+      echo "$PATH_LINE" >> "$PROFILE_FILE"
+      echo "-> Added PATH to ${PROFILE_FILE}."
+    fi
+    # Add alias gp if missing
+    if ! grep -q "alias gp" "$PROFILE_FILE" 2>/dev/null; then
+      echo "$ALIAS_LINE" >> "$PROFILE_FILE"
+      echo "-> Added alias gp to ${PROFILE_FILE}."
+    fi
+    break  # only update first matching profile
+  fi
+done
 
 echo ""
 echo "Green Profiler v1.9.1 successfully installed to ${INSTALL_DIR}!"
-echo "Commands available: 'greenprofiler' or 'gp' (alias)"
+echo "Run: source ~/.bashrc (or ~/.zshrc) OR open a new terminal, then:"
+echo "  greenprofiler version"
+echo "  gp version"
+echo ""
 echo "Website: https://greenprofiler.github.io"
