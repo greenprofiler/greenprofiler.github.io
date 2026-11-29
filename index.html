@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Green Profiler v1.9.1 — Process-Level Energy, Code Quality & Scale Simulator</title>
+  <title>Green Profiler</title>
   <meta name="description" content="Zero-dependency Rust profiler for CPU energy accounting, calibrated code quality, Native PHP Extension detection, and multi-user scale simulation.">
   <link rel="icon" type="image/png" href="assets/leaf.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -343,27 +343,6 @@
       color: var(--text-muted);
     }
 
-    /* Quick Start Box */
-    .quickstart-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 22px;
-      font-family: 'Geist Mono', monospace;
-      font-size: 13px;
-      line-height: 1.8;
-      overflow-x: auto;
-    }
-
-    .code-comment {
-      color: var(--text-dim);
-    }
-
-    .code-cmd {
-      color: var(--accent-light);
-      font-weight: 500;
-    }
-
     /* CLI Table */
     .cli-table {
       width: 100%;
@@ -445,7 +424,6 @@
         <span>Green Profiler</span>
       </a>
       <div class="nav-links">
-        <a href="#quickstart">Quick Start</a>
         <a href="#commands">Commands</a>
         <a href="https://github.com/greenprofiler/greenprofiler" target="_blank" rel="noopener">
           GitHub &rarr;
@@ -484,25 +462,6 @@
       <a href="https://github.com/greenprofiler/greenprofiler/releases/latest" target="_blank" rel="noopener">
         Download v1.9.1 zip archives from GitHub Releases &rarr;
       </a>
-    </div>
-
-    <!-- Quick Start Section -->
-    <div id="quickstart" class="section-block">
-      <div class="section-header">
-        <div class="section-title">Quick Start</div>
-        <div class="section-subtitle">3 steps to audit any application</div>
-      </div>
-
-      <div class="quickstart-box">
-        <div class="code-comment"># 1. Initialize configuration and discover routes automatically</div>
-        <div><span class="code-cmd">gp init</span></div>
-        <br>
-        <div class="code-comment"># 2. Run process-level CPU energy &amp; quality profiling</div>
-        <div><span class="code-cmd">gp run</span></div>
-        <br>
-        <div class="code-comment"># 3. Static quality audit &amp; framework migration advisor</div>
-        <div><span class="code-cmd">gp analyze</span></div>
-      </div>
     </div>
 
     <!-- CLI Reference Section -->
