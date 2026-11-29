@@ -22,10 +22,6 @@
       --accent: #10b981;
       --accent-light: #34d399;
       --accent-glow: rgba(16, 185, 129, 0.16);
-      --indigo: #818cf8;
-      --sky: #38bdf8;
-      --amber: #fbbf24;
-      --danger: #f87171;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,9 +55,9 @@
     }
 
     .nav-container {
-      max-width: 920px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 16px 28px;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -106,10 +102,10 @@
     }
 
     main {
-      max-width: 920px;
+      max-width: 860px;
       width: 100%;
       margin: 0 auto;
-      padding: 68px 28px 96px;
+      padding: 64px 24px 80px;
       text-align: center;
       flex: 1;
     }
@@ -142,15 +138,15 @@
     }
 
     .hero-logo {
-      width: 84px;
-      height: 84px;
+      width: 80px;
+      height: 80px;
       object-fit: contain;
       margin-bottom: 20px;
       filter: drop-shadow(0 8px 24px rgba(16, 185, 129, 0.22));
     }
 
     h1 {
-      font-size: clamp(34px, 5vw, 48px);
+      font-size: clamp(32px, 5vw, 46px);
       font-weight: 600;
       letter-spacing: -0.035em;
       line-height: 1.15;
@@ -165,14 +161,14 @@
     p.subtitle {
       font-size: 16px;
       color: var(--text-muted);
-      max-width: 650px;
+      max-width: 620px;
       margin: 0 auto 36px;
       line-height: 1.65;
     }
 
     /* Install Card */
     .install-card {
-      max-width: 700px;
+      max-width: 680px;
       margin: 0 auto 16px;
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -180,30 +176,6 @@
       overflow: hidden;
       box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px rgba(16, 185, 129, 0.08);
       text-align: left;
-    }
-
-    .install-footnote {
-      font-size: 13px;
-      color: var(--text-dim);
-      margin-bottom: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .install-footnote a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .install-footnote a:hover {
-      color: var(--accent-light);
     }
 
     .install-tabs {
@@ -317,11 +289,35 @@
       color: var(--accent-light);
     }
 
+    .install-footnote {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .install-footnote a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .install-footnote a:hover {
+      color: var(--accent-light);
+    }
+
     /* Section Headings */
     .section-block {
       border-top: 1px solid var(--border-subtle);
-      padding-top: 48px;
-      margin-top: 48px;
+      padding-top: 40px;
+      margin-top: 40px;
       text-align: left;
     }
 
@@ -329,7 +325,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -347,182 +343,25 @@
       color: var(--text-muted);
     }
 
-    /* 6 Feature Cards */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      text-align: left;
-    }
-
-    .feature-card {
+    /* Quick Start Box */
+    .quickstart-box {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 20px;
-      transition: all 0.2s ease;
-    }
-
-    .feature-card:hover {
-      border-color: rgba(16, 185, 129, 0.32);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(16, 185, 129, 0.05);
-    }
-
-    .feature-step {
-      font-family: 'Geist Mono', monospace;
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .pill-new {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--accent-light);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 10px;
-      letter-spacing: 0.03em;
-    }
-
-    .feature-card h3 {
-      font-size: 14px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .feature-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .feature-card code {
-      background: #0d1117;
-      border: 1px solid var(--border);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-family: 'Geist Mono', monospace;
-      font-size: 11.5px;
-      color: var(--accent-light);
-    }
-
-    /* Interactive Scale Simulator Card */
-    .sim-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.55);
-    }
-
-    .sim-controls {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      align-items: end;
-      margin-bottom: 18px;
-    }
-
-    .sim-field label {
-      display: block;
-      font-size: 11px;
-      font-family: 'Geist Mono', monospace;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    .sim-field input[type="number"] {
-      width: 100%;
-      background: var(--card-sub);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      color: #ffffff;
+      padding: 18px 22px;
       font-family: 'Geist Mono', monospace;
       font-size: 13px;
-      font-weight: 500;
-      outline: none;
-      transition: border-color 0.15s ease;
+      line-height: 1.8;
+      overflow-x: auto;
     }
 
-    .sim-field input[type="number"]:focus {
-      border-color: var(--accent);
-    }
-
-    .sim-toggle {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: rgba(129, 140, 248, 0.1);
-      border: 1px solid rgba(129, 140, 248, 0.3);
-      border-radius: 8px;
-      padding: 9px 12px;
-      cursor: pointer;
-      user-select: none;
-      font-size: 12px;
-      font-weight: 500;
-      color: #c7d2fe;
-    }
-
-    .sim-toggle input {
-      accent-color: var(--accent);
-      width: 15px;
-      height: 15px;
-      cursor: pointer;
-    }
-
-    .sim-metrics {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-
-    .sim-stat {
-      background: var(--card-sub);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 14px 12px;
-      text-align: center;
-    }
-
-    .sim-stat-lbl {
-      font-family: 'Geist Mono', monospace;
-      font-size: 10.5px;
+    .code-comment {
       color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
-    .sim-stat-val {
-      font-family: 'Geist Mono', monospace;
-      font-size: 17px;
-      font-weight: 600;
-      margin-top: 6px;
-      color: #ffffff;
-    }
-
-    .sim-note {
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--text-dim);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .sim-note code {
-      font-family: 'Geist Mono', monospace;
+    .code-cmd {
       color: var(--accent-light);
+      font-weight: 500;
     }
 
     /* CLI Table */
@@ -537,7 +376,7 @@
     }
 
     .cli-table th, .cli-table td {
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: top;
     }
@@ -583,7 +422,7 @@
 
     footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 28px 24px;
+      padding: 24px 20px;
       text-align: center;
       font-size: 12px;
       color: var(--text-dim);
@@ -595,19 +434,6 @@
     }
 
     footer a:hover { color: var(--text); }
-
-    @media (max-width: 820px) {
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .sim-controls { grid-template-columns: repeat(2, 1fr); }
-      .sim-metrics { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 560px) {
-      .features-grid { grid-template-columns: 1fr; }
-      .sim-controls { grid-template-columns: 1fr; }
-      .sim-metrics { grid-template-columns: 1fr; }
-      .nav-links { gap: 14px; }
-    }
   </style>
 </head>
 <body>
@@ -619,9 +445,8 @@
         <span>Green Profiler</span>
       </a>
       <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#simulator">Simulator</a>
-        <a href="#cli">CLI</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#commands">Commands</a>
         <a href="https://github.com/greenprofiler/greenprofiler" target="_blank" rel="noopener">
           GitHub &rarr;
         </a>
@@ -632,7 +457,7 @@
   <main>
     <div class="hero-badge">
       <span class="badge-dot"></span>
-      <span><span class="badge-new">v1.9.1</span> &bull; Rust Native Engine &bull; Scale Simulator + PHP Ext Detector</span>
+      <span><span class="badge-new">v1.9.1</span> &bull; Rust Native Engine &bull; Zero Dependency</span>
     </div>
 
     <div>
@@ -640,7 +465,7 @@
     </div>
 
     <h1>Instant Software Energy Audit,<br><span class="headline-dim">from single request to 50,000 users.</span></h1>
-    <p class="subtitle">Zero-dependency process-level CPU energy accounting, calibrated code architecture analysis, Native PHP Extension hotspot detection, and multi-user capacity simulation.</p>
+    <p class="subtitle">Zero-dependency process-level CPU energy accounting, calibrated code architecture analysis, and multi-user capacity simulation.</p>
 
     <!-- Install Card -->
     <div class="install-card">
@@ -661,114 +486,37 @@
       </a>
     </div>
 
-    <!-- 6 Core Capabilities -->
-    <div id="features" class="features-grid">
-      <div class="feature-card">
-        <div class="feature-step"><span>01 / DISCOVERY</span></div>
-        <h3>Framework Agnostic</h3>
-        <p>Auto-discovers routes across Next.js, Laravel, FastAPI, Gin/Fiber, and Actix/Axum into <code>greenprofiler.json</code>.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-step"><span>02 / BENCHMARK</span></div>
-        <h3>Pure Kernel CPU Energy</h3>
-        <p>Isolates real CPU execution cycles from database and network I/O wait bias to compute accurate Joules &amp; gCO2e.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-step"><span>03 / CALIBRATED QUALITY</span><span class="pill-new">v1.9</span></div>
-        <h3>Pragmatic + Research Rules</h3>
-        <p>Adaptive NCLOC limits (<code>&le;300</code> Backend, <code>&le;450</code> TSX/JSX UI) &amp; pure control-flow nesting, plus <code>--strict</code> mode.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-step"><span>04 / NATIVE OFFLOAD</span><span class="pill-new">v1.9</span></div>
-        <h3>PHP Extension Candidates</h3>
-        <p>Detects hot-loop &amp; repeatedly invoked PHP functions, recommending Rust <code>ext-php-rs</code> / C Zend compilation (40–75% CPU savings).</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-step"><span>05 / SCALE PROJECTION</span><span class="pill-new">v1.9</span></div>
-        <h3>Multi-User Load Simulator</h3>
-        <p>Projects RPS, vCPU saturation, P95 queueing latency, monthly kWh, and carbon impact across concurrent user tiers.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-step"><span>06 / OFFLINE DASHBOARDS</span></div>
-        <h3>Zero-Dependency Reports</h3>
-        <p>Generates self-contained HTML &amp; JSON audit reports with embedded interactive multi-user calculators.</p>
-      </div>
-    </div>
-
-    <!-- Interactive Simulator Preview -->
-    <div id="simulator" class="section-block">
+    <!-- Quick Start Section -->
+    <div id="quickstart" class="section-block">
       <div class="section-header">
-        <div class="section-title">Interactive Multi-User Scale Simulator</div>
-        <div class="section-subtitle">greenprofiler simulate &bull; Embedded in every v1.9 HTML report</div>
+        <div class="section-title">Quick Start</div>
+        <div class="section-subtitle">3 steps to audit any application</div>
       </div>
 
-      <div class="sim-card">
-        <div class="sim-controls">
-          <div class="sim-field">
-            <label for="simUsers">Concurrent Users</label>
-            <input id="simUsers" type="number" min="1" max="500000" value="2500" oninput="updateSimPreview()">
-          </div>
-          <div class="sim-field">
-            <label for="simRpu">Requests / User (60s)</label>
-            <input id="simRpu" type="number" min="1" max="500" value="10" oninput="updateSimPreview()">
-          </div>
-          <div class="sim-field">
-            <label for="simCores">Server Cores (vCPU)</label>
-            <input id="simCores" type="number" min="1" max="256" value="8" oninput="updateSimPreview()">
-          </div>
-          <label class="sim-toggle">
-            <input id="simOpt" type="checkbox" onchange="updateSimPreview()">
-            <span>PHP Ext + OPcache (-45%)</span>
-          </label>
-        </div>
-
-        <div class="sim-metrics">
-          <div class="sim-stat">
-            <div class="sim-stat-lbl">Throughput</div>
-            <div id="outRps" class="sim-stat-val">-</div>
-          </div>
-          <div class="sim-stat">
-            <div class="sim-stat-lbl">vCPU Utilization</div>
-            <div id="outCpu" class="sim-stat-val">-</div>
-          </div>
-          <div class="sim-stat">
-            <div class="sim-stat-lbl">Projected P95</div>
-            <div id="outLat" class="sim-stat-val">-</div>
-          </div>
-          <div class="sim-stat">
-            <div class="sim-stat-lbl">Monthly Energy</div>
-            <div id="outKwh" class="sim-stat-val" style="color: var(--accent-light);">-</div>
-          </div>
-          <div class="sim-stat">
-            <div class="sim-stat-lbl">Monthly Carbon</div>
-            <div id="outCo2" class="sim-stat-val" style="color: var(--indigo);">-</div>
-          </div>
-        </div>
-
-        <div class="sim-note">
-          <span>Sample baseline: 0.28 J/req &bull; 15 ms active CPU &bull; 32 ms base latency (8 peak hrs/day)</span>
-          <span>Run on your own audit: <code>greenprofiler simulate --users 2500 --cores 8</code></span>
-        </div>
+      <div class="quickstart-box">
+        <div class="code-comment"># 1. Initialize configuration and discover routes automatically</div>
+        <div><span class="code-cmd">gp init</span></div>
+        <br>
+        <div class="code-comment"># 2. Run process-level CPU energy &amp; quality profiling</div>
+        <div><span class="code-cmd">gp run</span></div>
+        <br>
+        <div class="code-comment"># 3. Static quality audit &amp; framework migration advisor</div>
+        <div><span class="code-cmd">gp analyze</span></div>
       </div>
     </div>
 
     <!-- CLI Reference Section -->
-    <div id="cli" class="section-block">
+    <div id="commands" class="section-block">
       <div class="section-header">
-        <div class="section-title">CLI Commands</div>
+        <div class="section-title">Commands Reference</div>
         <div class="section-subtitle">greenprofiler &lt;cmd&gt; &bull; gp &lt;cmd&gt;</div>
       </div>
 
       <table class="cli-table">
         <thead>
           <tr>
-            <th style="width: 32%;">Command</th>
-            <th style="width: 68%;">Description &amp; Flags</th>
+            <th style="width: 30%;">Command</th>
+            <th style="width: 70%;">Description &amp; Flags</th>
           </tr>
         </thead>
         <tbody>
@@ -798,7 +546,7 @@
               <div class="cli-alias">alias: gp analyze</div>
             </td>
             <td class="cli-desc">
-              Run calibrated static code quality inspection (NCLOC, CCN, MI, Control-Flow Smells) &amp; Native PHP Extension candidate detection.
+              Run calibrated static code quality inspection (NCLOC, CCN, MI, Control-Flow Smells) &amp; framework benchmark advisor.
               <div class="cli-flags">[dir] [--strict] [--users &lt;n&gt;] [--no-open] [--filter &lt;k&gt;] [--exclude &lt;k&gt;] [--output &lt;path&gt;]</div>
             </td>
           </tr>
@@ -808,7 +556,7 @@
               <div class="cli-alias">alias: gp simulate &bull; gp sim</div>
             </td>
             <td class="cli-desc">
-              Simulate multi-user concurrency load, CPU core saturation, P95 queueing latency, monthly kWh, and CO2e from existing audit JSON.
+              Simulate multi-user concurrency load, CPU saturation, P95 latency, monthly kWh, and carbon impact from audit JSON.
               <div class="cli-flags">[report.json] [--users &lt;n&gt;] [--rpu &lt;n&gt;] [--cores &lt;c&gt;] [--window &lt;sec&gt;] [--no-open] [--output &lt;path&gt;]</div>
             </td>
           </tr>
@@ -911,41 +659,7 @@
       });
     }
 
-    function updateSimPreview() {
-      const users = Math.max(1, parseFloat(document.getElementById('simUsers').value) || 1);
-      const rpu = Math.max(1, parseFloat(document.getElementById('simRpu').value) || 1);
-      const cores = Math.max(1, parseFloat(document.getElementById('simCores').value) || 1);
-      const opt = document.getElementById('simOpt').checked;
-
-      const factor = opt ? 0.55 : 1.0;
-      const eReq = 0.28 * factor;
-      const cpuReq = 0.015 * factor;
-      const baseLat = 32.0 * (opt ? 0.72 : 1.0);
-      const win = 60.0;
-
-      const totalReqs = users * rpu;
-      const rps = totalReqs / win;
-      const rho = (rps * cpuReq) / cores;
-      const utilPct = rho * 100.0;
-      const p95 = rho < 0.98
-        ? baseLat * (1.25 + (rho * rho) / (2.0 * (1.0 - rho)))
-        : baseLat * (25.0 + (rho - 0.98) * 120.0);
-
-      const windowsPerDay = (8.0 * 3600.0) / win;
-      const monthlyKwh = ((totalReqs * eReq * windowsPerDay) / 3600000.0) * 30.0;
-      const monthlyCo2 = (monthlyKwh * 850.0) / 1000.0;
-
-      document.getElementById('outRps').textContent = rps.toFixed(1) + ' req/s';
-      const cpuEl = document.getElementById('outCpu');
-      cpuEl.textContent = utilPct.toFixed(1) + '%';
-      cpuEl.style.color = utilPct <= 75 ? '#34d399' : (utilPct <= 100 ? '#fbbf24' : '#f87171');
-      document.getElementById('outLat').textContent = p95.toFixed(1) + ' ms';
-      document.getElementById('outKwh').textContent = monthlyKwh.toFixed(2) + ' kWh';
-      document.getElementById('outCo2').textContent = monthlyCo2.toFixed(2) + ' kg';
-    }
-
     renderTab('macos');
-    updateSimPreview();
   </script>
 </body>
 </html>
