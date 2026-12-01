@@ -5,7 +5,7 @@
 set -e
 
 echo "=========================================================="
-echo "   Installing Green Profiler CLI v1.9.1 (Rust Engine)     "
+echo "   Installing Green Profiler CLI v1.9.2 (Rust Engine)     "
 echo "=========================================================="
 
 OS="$(uname -s)"
@@ -13,13 +13,13 @@ ARCH="$(uname -m)"
 
 case "$OS" in
   Linux*)
-    ASSET_NAME="GreenProfiler-v1.9.1-linux-x64.zip"
+    ASSET_NAME="GreenProfiler-v1.9.2-linux-x64.zip"
     ;;
   Darwin*)
     if [ "$ARCH" = "arm64" ]; then
-      ASSET_NAME="GreenProfiler-v1.9.1-darwin-arm64.zip"
+      ASSET_NAME="GreenProfiler-v1.9.2-darwin-arm64.zip"
     else
-      ASSET_NAME="GreenProfiler-v1.9.1-darwin-x64.zip"
+      ASSET_NAME="GreenProfiler-v1.9.2-darwin-x64.zip"
     fi
     ;;
   *)
@@ -104,7 +104,7 @@ for PROFILE_FILE in $PROFILES; do
 done
 
 echo ""
-echo "Green Profiler v1.9.1 successfully installed to ${INSTALL_DIR}!"
+echo "Green Profiler v1.9.2 successfully installed to ${INSTALL_DIR}!"
 echo "Run: source ~/.bashrc (or ~/.zshrc) OR open a new terminal, then:"
 echo "  greenprofiler version"
 echo "  gp version"
