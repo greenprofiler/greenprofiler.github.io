@@ -4,11 +4,11 @@ Static website and cross-platform CLI installers for [Green Profiler](https://gi
 
 - Website: [greenprofiler.github.io](https://greenprofiler.github.io)
 - Core CLI repository: [greenprofiler/greenprofiler](https://github.com/greenprofiler/greenprofiler)
-- Latest release: [v1.9.2 on GitHub Releases](https://github.com/greenprofiler/greenprofiler/releases/latest)
+- Latest release: [v1.9.3 on GitHub Releases](https://github.com/greenprofiler/greenprofiler/releases/latest)
 
 ## CLI installation
 
-The scripts in `install/` download prebuilt `v1.9.2` archives from [GitHub Releases](https://github.com/greenprofiler/greenprofiler/releases/latest) and expose both `greenprofiler` and the short `gp` command.
+The scripts in `install/` download prebuilt `v1.9.3` archives from [GitHub Releases](https://github.com/greenprofiler/greenprofiler/releases/latest) and expose both `greenprofiler` and the short `gp` command.
 
 ### macOS and Linux
 
@@ -41,9 +41,9 @@ For offline environments, download the standalone zip archives directly from [Gi
 
 | Script                                       | Supported targets                     | Release archive                                                | Install directory                  | Environment changes                                                                                                                                               |
 | -------------------------------------------- | ------------------------------------- | -------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`install/install.sh`](install/install.sh)   | Linux (`x64`), macOS (`x64`, `arm64`) | `GreenProfiler-v1.9.2-{linux-x64,darwin-x64,darwin-arm64}.zip` | `~/.greenprofiler/bin`             | Adds install directory to `PATH` and adds `alias gp="greenprofiler"` in `~/.zshrc`, `~/.config/fish/conf.d/greenprofiler.fish`, `~/.bashrc`, or `~/.bash_profile` |
-| [`install/install.ps1`](install/install.ps1) | Windows (`x64`)                       | `GreenProfiler-v1.9.2-windows-x64.zip`                         | `%USERPROFILE%\.greenprofiler\bin` | Appends install directory to User `Path` and adds a `gp` function to PowerShell profile(s) to override the built-in `Get-ItemProperty` alias                      |
-| [`install/install.cmd`](install/install.cmd) | Windows (`x64`)                       | `GreenProfiler-v1.9.2-windows-x64.zip`                         | `%USERPROFILE%\.greenprofiler\bin` | Appends install directory to User `Path` and copies both `greenprofiler.exe` and `gp.exe`                                                                         |
+| [`install/install.sh`](install/install.sh)   | Linux (`x64`), macOS (`x64`, `arm64`) | `GreenProfiler-v1.9.3-{linux-x64,darwin-x64,darwin-arm64}.zip` | `~/.greenprofiler/bin`             | Adds install directory to `PATH` and adds `alias gp="greenprofiler"` in `~/.zshrc`, `~/.config/fish/conf.d/greenprofiler.fish`, `~/.bashrc`, or `~/.bash_profile` |
+| [`install/install.ps1`](install/install.ps1) | Windows (`x64`)                       | `GreenProfiler-v1.9.3-windows-x64.zip`                         | `%USERPROFILE%\.greenprofiler\bin` | Appends install directory to User `Path` and adds a `gp` function to PowerShell profile(s) to override the built-in `Get-ItemProperty` alias                      |
+| [`install/install.cmd`](install/install.cmd) | Windows (`x64`)                       | `GreenProfiler-v1.9.3-windows-x64.zip`                         | `%USERPROFILE%\.greenprofiler\bin` | Appends install directory to User `Path` and copies both `greenprofiler.exe` and `gp.exe`                                                                         |
 
 ## Repository structure
 
